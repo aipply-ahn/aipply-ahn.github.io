@@ -1,18 +1,20 @@
 import { useState } from 'react'
 import { news } from '../data/news.js'
+import { useLang } from '../i18n.jsx'
 
 const tagColor = { Award: 'border-flare/60 bg-flare/10 text-flare', Paper: 'border-visor/40 text-visor' }
 const tagLabel = { Award: '🏆 Achievement', Paper: 'Paper', Lab: 'Lab', Join: 'Join' }
 const INITIAL = 6
 
 export default function News() {
+  const { t } = useLang()
   const [showAll, setShowAll] = useState(false)
   const shown = showAll ? news : news.slice(0, INITIAL)
   return (
     <section id="news" className="border-y border-white/5 bg-space-800/40">
       <div className="section">
         <p className="hud text-visor">Stage 04 · Mission Log</p>
-        <h2 className="h2">소식</h2>
+        <h2 className="h2">{t('소식', 'News')}</h2>
         <ul className="mt-12 divide-y divide-white/10">
           {shown.map((n, i) => (
             <li key={i} className="grid gap-1 py-5 sm:grid-cols-[110px_130px_1fr] sm:items-baseline">
@@ -21,7 +23,7 @@ export default function News() {
                 {tagLabel[n.tag] ?? n.tag}
               </span>
               <p className="leading-relaxed">
-                {n.link ? <a href={n.link} className="hover:text-visor">{n.text}</a> : n.text}
+                {n.link ? <a href={n.link} className="hover:text-visor">{t(n.text, n.textEn)}</a> : t(n.text, n.textEn)}
               </p>
             </li>
           ))}
@@ -31,7 +33,7 @@ export default function News() {
             onClick={() => setShowAll(!showAll)}
             className="pixel-btn mt-8 border-white/20 bg-space-800 text-suit/80 hover:text-suit"
           >
-            {showAll ? '접기' : `전체 소식 보기 (${news.length})`}
+            {showAll ? t('접기', 'Show less') : t(`전체 소식 보기 (${news.length})`, `View all news (${news.length})`)}
           </button>
         )}
       </div>

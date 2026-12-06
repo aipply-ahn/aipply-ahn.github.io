@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { research, convergence } from '../data/research.js'
+import { useLang } from '../i18n.jsx'
 
 const accentCls = {
   visor: { text: 'text-visor', border: 'border-visor', btn: 'hover:bg-visor', bg: 'bg-visor', ring: 'ring-visor/40', planet: 'from-visor via-visor-deep to-space' },
@@ -12,6 +13,7 @@ const planetPos = [
 ]
 
 function Planet({ r, pos, active, onSelect }) {
+  const { t } = useLang()
   const a = accentCls[r.accent]
   return (
     <button
@@ -29,12 +31,13 @@ function Planet({ r, pos, active, onSelect }) {
         <span className="absolute left-1/2 top-1/2 h-6 w-[150%] -translate-x-1/2 -translate-y-1/2 -rotate-12 rounded-[50%] border-2 border-white/25" />
       </span>
       <span className={`hud mt-3 block ${active ? a.text : 'text-suit/50'}`}>{r.code}</span>
-      <span className="mt-0.5 block text-sm font-semibold">{r.titleKo}</span>
+      <span className="mt-0.5 block text-sm font-semibold">{t(r.titleKo, r.title)}</span>
     </button>
   )
 }
 
 export default function Research() {
+  const { t, lang } = useLang()
   const [sel, setSel] = useState(0)
   const r = research[sel]
   const a = accentCls[r.accent]
@@ -42,8 +45,8 @@ export default function Research() {
   return (
     <section id="research" className="section">
       <p className="hud text-visor">Stage 01 · Research</p>
-      <h2 className="h2">목적지를 선택하세요</h2>
-      <p className="mt-3 text-suit/60">두 개의 행성, 하나의 AI. 행성을 누르면 미션 브리핑이 열립니다.</p>
+      <h2 className="h2">{t('목적지를 선택하세요', 'Choose Your Destination')}</h2>
+      <p className="mt-3 text-suit/60">{t('두 개의 행성, 하나의 AI. 행성을 누르면 미션 브리핑이 열립니다.', 'Two planets, one AI. Select a planet to open its mission briefing.')}</p>
 
       <div className="mt-12 grid gap-6 lg:grid-cols-[1fr_1.1fr]">
         {/* 성간 지도 */}
@@ -72,18 +75,18 @@ export default function Research() {
         <article id={r.id} className={`pixel-box border-l-4 ${a.border} p-6 sm:p-8`}>
           <p className={`hud ${a.text}`}>Mission Briefing · {r.code}</p>
           <h3 className="mt-3 font-display text-3xl font-bold">{r.title}</h3>
-          <p className={`mt-1 text-lg font-semibold ${a.text}`}>{r.titleKo}</p>
-          <p className="mt-4 leading-relaxed text-suit/70">{r.summary}</p>
+          {lang === 'ko' && <p className={`mt-1 text-lg font-semibold ${a.text}`}>{r.titleKo}</p>}
+          <p className="mt-4 leading-relaxed text-suit/70">{t(r.summary, r.summaryEn)}</p>
 
           <p className="hud mt-6 text-suit/40">Missions</p>
           <ul className="mt-2 divide-y divide-white/5">
-            {r.topics.map((t, i) => (
-              <li key={t.name} className="flex items-start gap-3 py-2.5">
+            {r.topics.map((tp, i) => (
+              <li key={tp.name} className="flex items-start gap-3 py-2.5">
                 <span className={`hud mt-0.5 shrink-0 ${a.text}`}>{String(i + 1).padStart(2, '0')}</span>
                 <div>
-                  <p className="text-sm font-semibold text-suit/90">{t.name}</p>
+                  <p className="text-sm font-semibold text-suit/90">{t(tp.name, tp.nameEn)}</p>
                   <p className="mt-1 flex flex-wrap gap-1.5">
-                    {t.tags.map((tag) => (
+                    {tp.tags.map((tag) => (
                       <span key={tag} className="border border-white/10 px-1.5 py-px font-pixel text-[10px] text-suit/50">{tag}</span>
                     ))}
                   </p>
@@ -106,7 +109,7 @@ export default function Research() {
             onClick={() => window.dispatchEvent(new CustomEvent('pub-filter', { detail: r.id }))}
             className={`pixel-btn mt-6 ${a.border} bg-space text-suit ${a.btn} hover:text-space`}
           >
-            ▶ {r.titleKo} 논문 탐색
+            ▶ {t(`${r.titleKo} 논문 탐색`, `Explore ${r.title} Papers`)}
           </a>
         </article>
       </div>
@@ -115,7 +118,7 @@ export default function Research() {
         <p className="hud shrink-0 text-suit/50">
           Hidden Stage · <span className="text-visor">Bio</span> × <span className="text-flare">Manufacturing</span>
         </p>
-        <p className="text-sm text-suit/70">{convergence.text}</p>
+        <p className="text-sm text-suit/70">{t(convergence.text, convergence.textEn)}</p>
       </div>
     </section>
   )

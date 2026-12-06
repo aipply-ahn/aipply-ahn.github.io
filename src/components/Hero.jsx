@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { site } from '../data/site.js'
 import { research } from '../data/research.js'
 import { publications } from '../data/publications.js'
+import { useLang } from '../i18n.jsx'
 
 const intl = publications.filter((p) => p.type === 'intl').length
 const years = new Date().getFullYear() - site.since
@@ -29,6 +30,7 @@ function Gauge({ ratio, color }) {
 function useTypewriter(text, speed = 70) {
   const reduce = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   const [n, setN] = useState(reduce ? text.length : 0)
+  useEffect(() => setN(reduce ? text.length : 0), [text]) // 언어가 바뀌면 다시 타이핑
   useEffect(() => {
     if (n >= text.length) return
     const t = setTimeout(() => setN(n + 1), speed)
@@ -38,7 +40,8 @@ function useTypewriter(text, speed = 70) {
 }
 
 export default function Hero() {
-  const [typed, done] = useTypewriter(site.slogan)
+  const { t } = useLang()
+  const [typed, done] = useTypewriter(t(site.slogan, site.sloganEn))
 
   return (
     <section id="top" className="stars relative overflow-hidden">
@@ -47,7 +50,7 @@ export default function Hero() {
 
       <div className="relative mx-auto grid min-h-[min(100svh,900px)] max-w-6xl items-center gap-10 px-4 pb-16 pt-28 sm:px-6 md:grid-cols-[1.15fr_1fr]">
         <div>
-          <p className="hud text-visor">Stage 00 · Launch — {site.affiliationKo}</p>
+          <p className="hud text-visor">Stage 00 · Launch — {t(site.affiliationKo, site.affiliation)}</p>
           <h1 className="mt-5 font-display text-5xl font-bold leading-[1.02] tracking-tight sm:text-7xl">
             Applying AI to
             <br />
@@ -61,7 +64,7 @@ export default function Hero() {
               {typed}
               {!done && <span className="blink">_</span>}
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-suit/60">{site.intro}</p>
+            <p className="mt-3 text-sm leading-relaxed text-suit/60">{t(site.intro, site.introEn)}</p>
             <span className="blink absolute bottom-2 right-3 font-pixel text-xs text-flare" aria-hidden="true">▼</span>
           </div>
 
@@ -70,7 +73,7 @@ export default function Hero() {
               ▶ Press Start
             </a>
             <a href="#join" className="pixel-btn border-white/20 bg-space-800 text-suit hover:border-flare hover:text-flare">
-              + 크루 합류
+              {t('+ 크루 합류', '+ Join the Crew')}
             </a>
           </div>
 
@@ -96,7 +99,7 @@ export default function Hero() {
           <div className="absolute inset-0 rounded-full border border-white/5" />
           <img
             src="/images/hero-astronaut.png"
-            alt="연구 행성을 탐험하는 우주인 캐릭터"
+            alt={t('연구 행성을 탐험하는 우주인 캐릭터', 'Astronaut exploring research planets')}
             className="float relative w-full"
             width="429"
             height="426"

@@ -1,4 +1,5 @@
 import { people } from '../data/people.js'
+import { useLang } from '../i18n.jsx'
 
 function Avatar({ name, photo, size = 'h-20 w-20 text-xl' }) {
   if (photo) return <img src={photo} alt={name} className={`${size} object-cover [image-rendering:auto]`} />
@@ -14,13 +15,14 @@ const areaDot = { bio: 'bg-visor', mfg: 'bg-flare' }
 const PARTY_SIZE = 4 // 크루 슬롯 최소 개수 — 빈자리는 모집 슬롯으로 표시
 
 export default function People() {
+  const { t, lang } = useLang()
   const { pi, members, alumni } = people
   const emptySlots = Math.max(0, PARTY_SIZE - members.length)
 
   return (
     <section id="people" className="section">
       <p className="hud text-visor">Stage 03 · Crew</p>
-      <h2 className="h2">구성원</h2>
+      <h2 className="h2">{t('구성원', 'Members')}</h2>
 
       {/* 캡틴 카드 */}
       <div className="pixel-box mt-12 flex flex-col gap-6 border-flare/60 p-8 sm:flex-row sm:items-center">
@@ -31,10 +33,10 @@ export default function People() {
         <div>
           <p className="hud text-flare">{pi.role}</p>
           <p className="mt-2 font-display text-2xl font-bold">
-            {pi.name} <span className="text-lg font-medium text-suit/60">{pi.nameKo}</span>
+            {pi.name} {lang === 'ko' && <span className="text-lg font-medium text-suit/60">{pi.nameKo}</span>}
           </p>
           <p className="mt-1 text-sm text-suit/60">{pi.title}</p>
-          <p className="mt-3 max-w-3xl leading-relaxed text-suit/75">{pi.bio}</p>
+          <p className="mt-3 max-w-3xl leading-relaxed text-suit/75">{t(pi.bio, pi.bioEn)}</p>
           <ul className="mt-3 space-y-0.5 text-sm text-suit/50">
             {pi.education.map((e) => <li key={e}>{e}</li>)}
           </ul>
@@ -51,8 +53,8 @@ export default function People() {
         {members.map((m, i) => (
           <li key={i} className="pixel-box flex flex-col items-center p-6 text-center">
             <Avatar name={m.name} photo={m.photo} />
-            <p className="mt-4 font-semibold">{m.nameKo}</p>
-            <p className="text-sm text-suit/60">{m.name}</p>
+            <p className="mt-4 font-semibold">{lang === 'ko' ? m.nameKo : m.name}</p>
+            {lang === 'ko' && <p className="text-sm text-suit/60">{m.name}</p>}
             <p className="hud mt-2 flex items-center gap-1.5 text-[10px] text-suit/50">
               <span className={`h-1.5 w-1.5 ${areaDot[m.area] ?? 'bg-suit/40'}`} />
               {m.role}
@@ -69,7 +71,7 @@ export default function People() {
                 ?
               </span>
               <p className="hud mt-4 text-suit/40">Empty Slot</p>
-              <p className="mt-1 text-sm font-semibold text-suit/70 group-hover:text-flare">+ 크루 합류</p>
+              <p className="mt-1 text-sm font-semibold text-suit/70 group-hover:text-flare">{t('+ 크루 합류', '+ Join the Crew')}</p>
             </a>
           </li>
         ))}

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { site } from '../data/site.js'
+import { LangToggle, useLang } from '../i18n.jsx'
 
 // 게임 HUD 스타일 상단 바: 스테이지 메뉴 + 스크롤 탐험 진행률
 const links = [
@@ -11,6 +12,7 @@ const links = [
 ]
 
 export default function Header() {
+  const { t } = useLang()
   const [open, setOpen] = useState(false)
   const [progress, setProgress] = useState(0)
 
@@ -44,9 +46,11 @@ export default function Header() {
             </li>
           ))}
         </ul>
+        <div className="flex items-center gap-2">
+        <LangToggle />
         <button
           className="p-2 text-suit/80 md:hidden"
-          aria-label="메뉴 열기"
+          aria-label={t('메뉴 열기', 'Open menu')}
           aria-expanded={open}
           onClick={() => setOpen(!open)}
         >
@@ -54,6 +58,7 @@ export default function Header() {
             {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
           </svg>
         </button>
+        </div>
       </nav>
 
       {open && (
