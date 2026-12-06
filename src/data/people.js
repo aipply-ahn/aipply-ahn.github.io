@@ -11,7 +11,7 @@ export const people = {
       'B.S. in Computer Science and Engineering, Seoul National University (2012)',
     ],
     email: 'hongryulahn@gmail.com',
-    photo: '', // TODO: '/images/people/hongryul-ahn.jpg'
+    photo: '/images/people/hongryul-ahn.jpg',
     link: 'https://hongryulahn.github.io',
   },
   members: [
