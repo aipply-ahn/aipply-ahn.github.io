@@ -2,6 +2,24 @@
 // type: 'intl'(국제) | 'domestic'(국내),  area: 'bio' | 'mfg' | 'etc'
 export const publications = [
   {
+    "year": 2026,
+    "type": "intl",
+    "area": "etc",
+    "title": "Decomposing Video Activity Labeling into Human-Inspectable Steps: A Gray-Box Workflow via Narration-Derived Intermediate Outputs",
+    "authors": "Ahn H*, Kim S, Jo M*",
+    "venue": "Applied Sciences",
+    "link": "https://doi.org/10.3390/app162211363"
+  },
+  {
+    "year": 2026,
+    "type": "intl",
+    "area": "bio",
+    "title": "TabPFN-Anchor: Anchor-Conditioned Ensemble Adaptation of a Tabular Foundation Model for High-Dimensional Cancer Subtype Classification",
+    "authors": "Ahn H*",
+    "venue": "IEEE Access",
+    "link": "https://doi.org/10.1109/ACCESS.2026.3753860"
+  },
+  {
     "year": 2025,
     "type": "intl",
     "area": "bio",
