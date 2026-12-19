@@ -1,0 +1,18 @@
+name: Dev preview trigger
+
+# dev 에 push 하면 main 의 배포 워크플로를 다시 실행해 /dev/ 미리보기를 갱신
+# (Pages 배포는 main 브랜치에서만 허용되어 있어서 main 기준으로 실행)
+on:
+  push:
+    branches: [dev]
+
+permissions:
+  actions: write
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run deploy.yml --ref main -R "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
