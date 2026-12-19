@@ -108,9 +108,9 @@ export const cohorts = [
   },
   {
     no: 12, period: '2026.07 – 2026.12', ko: '2026 여름방학 + 2026학년도 2학기', en: 'Summer 2026 + Fall 2026',
-    members: ['최인훈', '곽동신', '박성문', '임성후', '임대윤', '양진우', '장준원', '남승민', '심규민', '임정민', '공대용', '최명일', '김동욱', '김준성'],
+    members: ['최인훈', '곽동신', '박성문', '임성후', '임대윤', '양진우', '장준원', '남승민'],
     outcomes: [
-      { ko: 'KSC 2026 논문 8편 (과실 분할 손실 함수, 과실 계수, 산업 결함 분할 2편, 주가 보간, 당뇨 예측, 아침식사와 건강지표, 대사이상 선별)', en: '8 papers at KSC 2026 (fruit segmentation losses, fruit counting, two on industrial defect segmentation, stock interpolation, diabetes prediction, breakfast and health, metabolic screening)' },
+      { ko: 'KSC 2026 논문 5편 (과실 분할 손실 함수, 과실 계수, 산업 결함 분할 2편, 생성형 AI 주가 보간)', en: '5 papers at KSC 2026 (fruit segmentation losses, fruit counting, two on industrial defect segmentation, generative AI stock interpolation)' },
     ],
   },
 ]
@@ -119,7 +119,6 @@ export const cohorts = [
 const areaOf = {
   최인훈: 'bio', 곽동신: 'bio', 박성문: 'bio', 임성후: 'bio',
   임대윤: 'mfg', 양진우: 'mfg', 장준원: 'mfg', 남승민: 'mfg',
-  심규민: 'bio', 임정민: 'bio', 공대용: 'bio', 최명일: 'bio', 김동욱: 'bio', 김준성: 'bio',
 }
 
 const current = cohorts.find((c) => c.no === CURRENT_COHORT)
