@@ -1,5 +1,8 @@
 name: Deploy to GitHub Pages
 
+# 공개 버전: main 브랜치 → https://aipply-ahn.github.io/
+# 개발 버전: dev 브랜치  → https://aipply-ahn.github.io/dev/ (검색 노출 안 됨)
+# dev 에 push 하면 dev 의 preview.yml 이 이 워크플로를 main 기준으로 다시 실행함
 on:
   push:
     branches: [main]
@@ -19,12 +22,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Build dev preview into dist/dev
+        run: |
+          if git ls-remote --exit-code --heads origin dev; then
+            git fetch --depth=1 origin dev
+            git worktree add ../devsrc FETCH_HEAD
+            cd ../devsrc
+            npm ci
+            VITE_DEV_PREVIEW=1 npx vite build --base=/dev/ --outDir "$GITHUB_WORKSPACE/dist/dev" --emptyOutDir
+          else
+            echo "dev 브랜치 없음: 개발 버전 생략"
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
