@@ -6,6 +6,7 @@ import People from './components/People.jsx'
 import News from './components/News.jsx'
 import JoinUs from './components/JoinUs.jsx'
 import Footer from './components/Footer.jsx'
+import DevBanner from './components/DevBanner.jsx'
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
         <JoinUs />
       </main>
       <Footer />
+      <DevBanner />
     </>
   )
 }
